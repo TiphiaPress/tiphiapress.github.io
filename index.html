@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TiphiaPress 是一个安全、高性能、插件化的 Rust 博客系统，提供 REST API、管理后台、主题系统与 Typecho 迁移工具。" />
+    <meta name="theme-color" content="#2563eb" />
+    <title>TiphiaPress - Rust 驱动的现代博客系统</title>
+    <link rel="icon" href="tiphia.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="TiphiaPress 首页">
+        <span class="brand-mark">T</span>
+        <span>
+          <strong>TiphiaPress</strong>
+          <small>Rust Blog Framework</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#features">特性</a>
+        <a href="#architecture">架构</a>
+        <a href="#ecosystem">生态</a>
+        <a href="https://tiphiapress.github.io/tiphia-docs/" target="_blank" rel="noreferrer">文档</a>
+        <a href="https://github.com/TiphiaPress/tiphia" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">Typecho-like, but Rust-native</p>
+          <h1>面向现代博客的 Rust 内容系统</h1>
+          <p class="hero-lede">
+            TiphiaPress 提供安全、高性能、REST-first 的博客核心，支持文章、页面、评论、分类标签、主题、插件、后台管理与 Typecho 数据迁移。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://tiphiapress.github.io/tiphia-docs/#/deployment" target="_blank" rel="noreferrer">开始部署</a>
+            <a class="button" href="https://tiphiapress.github.io/tiphia-docs/#/api" target="_blank" rel="noreferrer">查看 API</a>
+          </div>
+          <div class="hero-stats" aria-label="项目亮点">
+            <span><strong>Rust</strong> Axum + SeaORM</span>
+            <span><strong>REST</strong> 前后端分离</span>
+            <span><strong>Hooks</strong> 插件优先</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="TiphiaPress 看板娘">
+          <img src="tiphia.png" alt="TiphiaPress 看板娘" />
+        </div>
+      </section>
+
+      <section id="features" class="section-shell section-block">
+        <div class="section-heading">
+          <p class="eyebrow">Core Features</p>
+          <h2>从核心到扩展都为可维护性设计</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <h3>安全优先</h3>
+            <p>内置认证、权限、限流、CORS、配置校验、结构化错误响应，并将高风险能力收敛到明确的后端服务边界。</p>
+          </article>
+          <article>
+            <h3>高性能后端</h3>
+            <p>基于 Axum、Tokio、SeaORM 与 Redis，适合构建轻量、快速且可部署的博客与内容 API。</p>
+          </article>
+          <article>
+            <h3>REST-first</h3>
+            <p>所有主要能力都通过 RESTful API 暴露，管理后台、博客前台和第三方客户端可以自由组合。</p>
+          </article>
+          <article>
+            <h3>插件化架构</h3>
+            <p>后端插件随主框架编译，前端插件通过 Hook 注入 UI、脚本、配置面板和主题扩展点。</p>
+          </article>
+          <article>
+            <h3>独立主题</h3>
+            <p>主题作为独立目录交付，可提供自己的页面结构、favicon、样式、配置说明和 Hook 调用点。</p>
+          </article>
+          <article>
+            <h3>迁移工具</h3>
+            <p>提供 Typecho 迁移路径，覆盖文章、页面、分类、标签和评论，降低存量博客迁移成本。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="architecture" class="section-shell split-section">
+        <div>
+          <p class="eyebrow">Architecture</p>
+          <h2>拆分仓库，职责清晰</h2>
+          <p>
+            TiphiaPress 由后端、前端、默认主题与文档站组成。你可以只部署后端，也可以自由替换前端、主题或插件实现。
+          </p>
+        </div>
+        <div class="repo-list">
+          <a href="https://github.com/TiphiaPress/tiphia" target="_blank" rel="noreferrer">
+            <strong>tiphia</strong>
+            <span>Rust 后端核心、插件运行时、迁移与 REST API</span>
+          </a>
+          <a href="https://github.com/TiphiaPress/tiphia-frontend" target="_blank" rel="noreferrer">
+            <strong>tiphia-frontend</strong>
+            <span>管理后台、博客前台骨架、前端 Hook 与插件配置页</span>
+          </a>
+          <a href="https://github.com/TiphiaPress/tiphia-default-themes" target="_blank" rel="noreferrer">
+            <strong>tiphia-default-themes</strong>
+            <span>默认主题实现，可作为自定义主题模板</span>
+          </a>
+          <a href="https://github.com/TiphiaPress/tiphia-docs" target="_blank" rel="noreferrer">
+            <strong>tiphia-docs</strong>
+            <span>部署、API、Hook、插件、主题和迁移文档</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="ecosystem" class="section-shell section-block">
+        <div class="section-heading">
+          <p class="eyebrow">Ecosystem</p>
+          <h2>插件、主题与文档一起工作</h2>
+        </div>
+        <div class="ecosystem-grid">
+          <a class="large-card" href="https://tiphiapress.github.io/tiphia-docs/#/plugins" target="_blank" rel="noreferrer">
+            <h3>插件开发</h3>
+            <p>了解后端 Plugin trait、HookContext、插件路由、配置 schema 与前端配置面板接入方式。</p>
+          </a>
+          <a class="large-card" href="https://tiphiapress.github.io/tiphia-docs/#/themes" target="_blank" rel="noreferrer">
+            <h3>主题开发</h3>
+            <p>编写独立主题目录，控制博客页面结构、页脚信息、外链提示、favicon 和内容展示。</p>
+          </a>
+          <a class="large-card" href="https://tiphiapress.github.io/tiphia-docs/#/frontend-hooks" target="_blank" rel="noreferrer">
+            <h3>前端 Hook</h3>
+            <p>在后台、主题、评论、文章、head、footer 等位置插入插件能力，让扩展不再硬编码。</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-shell cta-section">
+        <div>
+          <p class="eyebrow">Get Started</p>
+          <h2>从文档开始，构建你的 TiphiaPress 站点</h2>
+          <p>阅读部署指南，启动后端服务，再接入前端和主题。项目仍在持续完善，欢迎参与设计、开发和反馈。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="button primary" href="https://tiphiapress.github.io/tiphia-docs/" target="_blank" rel="noreferrer">进入文档</a>
+          <a class="button" href="https://github.com/TiphiaPress" target="_blank" rel="noreferrer">查看组织</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>TiphiaPress</span>
+      <span>Rust-powered blogging framework</span>
+      <a href="https://github.com/TiphiaPress/tiphia" target="_blank" rel="noreferrer">GitHub</a>
+    </footer>
+  </body>
+</html>
